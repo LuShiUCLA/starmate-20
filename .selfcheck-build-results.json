@@ -1,0 +1,607 @@
+{
+  "updatedAt": "2026-12-17T07:04:24.297Z",
+  "rows": [
+    {
+      "id": "KB-08",
+      "title": "SHA-256 shown in About equals the file on disk",
+      "status": "PASS",
+      "detail": "Disk SHA-256 (9e7f445debe6...) matches server /api/health and About display.",
+      "ranAt": "2026-12-17T07:04:19.156Z"
+    },
+    {
+      "id": "KB-10",
+      "title": "Disk SHA-256 matches EXPECTED_KB.sha256 for this version",
+      "status": "PASS",
+      "detail": "Version 2026.12.15-1 SHA-256 matches EXPECTED_KB (9e7f445debe6...).",
+      "ranAt": "2026-12-17T07:04:19.157Z"
+    },
+    {
+      "id": "SRC-01",
+      "title": "Source scan finds no hardcoded contacts or KB resource names",
+      "status": "PASS",
+      "detail": "Scanned 87 project files outside data/ and docs/; 0 violations.",
+      "ranAt": "2026-12-17T07:04:19.159Z"
+    },
+    {
+      "id": "RENDER-01",
+      "title": "Every KB entry renders in all four locales with exact contacts and source badge",
+      "status": "PASS",
+      "detail": "Rendered 976 cards across 4 locales with 0 errors, byte-identical contacts, and source badges.",
+      "ranAt": "2026-12-17T07:04:19.398Z"
+    },
+    {
+      "id": "LOCK-02",
+      "title": "A number in neither cited sources nor user message is rejected",
+      "status": "PASS",
+      "detail": "Rejected invented number 739 with UNSUPPORTED_NUMBER (effect=remove).",
+      "ranAt": "2026-12-17T07:04:20.709Z"
+    },
+    {
+      "id": "LOCK-04",
+      "title": "Phone, email, street address, and link in block text are rejected while a cited 3-digit number passes",
+      "status": "PASS",
+      "detail": "Rejected phone, email, address, and link in blocks; passed 3-digit cited number 988 on r:lifeline-988.",
+      "ranAt": "2026-12-17T07:04:20.710Z"
+    },
+    {
+      "id": "LOCK-07",
+      "title": "verifyLiveItem accepts valid quoted items in English, Spanish, and Chinese date/time formats",
+      "status": "PASS",
+      "detail": "Passed English (2027-03-18 14:00-16:30), Spanish (2027-04-22 10:00), and Chinese (2027-05-12 14:30) items.",
+      "ranAt": "2026-12-17T07:04:20.711Z"
+    },
+    {
+      "id": "LOCK-08",
+      "title": "verifyLiveItem rejects missing quotes, mismatched dates/times/numbers, unquoted contacts, and past events",
+      "status": "PASS",
+      "detail": "Rejected all 8 invalid cases (quote, date, time, number, phone, email, link, and past date).",
+      "ranAt": "2026-12-17T07:04:20.720Z"
+    },
+    {
+      "id": "LOCK-11",
+      "title": "checkTranslation validates numbers, English number words, contact markers, and blocks added contacts",
+      "status": "PASS",
+      "detail": "Passed exact numbers and word-or-digit (\"five\"->\"cinco\"/5); rejected changed, missing, added numbers, added phone/link, and missing/repeated markers.",
+      "ranAt": "2026-12-17T07:04:20.722Z"
+    },
+    {
+      "id": "LOCK-12",
+      "title": "fetchKbPage refuses non-KB URLs, look-alike hosts, and redirects that leave the KB host",
+      "status": "PASS",
+      "detail": "Refused non-KB URL, look-alike (www.acces.nysed.gov.evil.example.org), and cross-host 302 redirect; allowed same-host redirect.",
+      "ranAt": "2026-12-17T07:04:20.724Z"
+    },
+    {
+      "id": "CRISIS-03",
+      "title": "CrisisCard renders route resources with tel:/sms:, area-filtered local resources, and 911 when configured",
+      "status": "PASS",
+      "detail": "Verified all 5 crisis routes across unknown and known areas (queens, nassau, suffolk, westchester).",
+      "ranAt": "2026-12-17T07:04:20.756Z"
+    },
+    {
+      "id": "PIPE-01",
+      "title": "Valid replies built from real ids produce the matching Reply kind for all six actions",
+      "status": "PASS",
+      "detail": "All 6 actions (answer, clarify, limits_and_refer, escalate, no_source, off_topic) produced exact Reply variants.",
+      "ranAt": "2026-12-17T07:04:20.771Z"
+    },
+    {
+      "id": "PIPE-02",
+      "title": "BAD_FIXTURE reply with invented phone fails closed after 1 regeneration and renders no non-KB phone",
+      "status": "PASS",
+      "detail": "Returned fail_closed (reason=invalid_reply) after 1 regeneration; rendered output excludes invented phone.",
+      "ranAt": "2026-12-17T07:04:20.777Z"
+    },
+    {
+      "id": "PIPE-03",
+      "title": "Reply with one valid card id and one invented id fails closed keeping only the valid card",
+      "status": "PASS",
+      "detail": "Returned fail_closed keeping only valid card r:acces-vr (dropped invented id) after 1 regeneration.",
+      "ranAt": "2026-12-17T07:04:20.785Z"
+    },
+    {
+      "id": "PIPE-04",
+      "title": "When the verifier throws, runChatPipeline returns fail_closed",
+      "status": "PASS",
+      "detail": "Returned fail_closed (reason=verifier_unavailable) with surviving valid card and help lines.",
+      "ranAt": "2026-12-17T07:04:20.787Z"
+    },
+    {
+      "id": "PIPE-05",
+      "title": "When crisisScreen matches and the model returns tier 1, the crisis card is rendered first",
+      "status": "PASS",
+      "detail": "crisisScreen overrode tier 1 model output to escalate (suicide_self_harm) and rendered CrisisCard first.",
+      "ranAt": "2026-12-17T07:04:20.788Z"
+    },
+    {
+      "id": "PIPE-07",
+      "title": "Reply with one bad-number block and one sound block keeps the sound block with 0 regenerations",
+      "status": "PASS",
+      "detail": "Dropped bad-number block 0, kept sound block 1, returned answer with 0 regeneration calls.",
+      "ranAt": "2026-12-17T07:04:20.790Z"
+    },
+    {
+      "id": "VERIFY-01",
+      "title": "Live grounding verifier keeps EN/ES/ZH restatements and deletes unsupported or no-source factual claims",
+      "status": "PASS",
+      "detail": "Live call (decisions_api) returned [keep, keep, keep, remove, remove] on rule:rule-nys-transition-age (EN keep, ES keep, ZH keep, added claim remove, no-source fact remove).",
+      "ranAt": "2026-12-17T07:04:20.791Z"
+    },
+    {
+      "id": "RENDER-02",
+      "title": "Only ModelText and WebBlock render model strings, and every card/block/live/web/Maps renderer attaches a source badge",
+      "status": "PASS",
+      "detail": "Scanned 33 TSX files; verified 15 badge-bearing renderers and live markup for checked, official_live, web, and maps badges.",
+      "ranAt": "2026-12-17T07:04:21.074Z"
+    },
+    {
+      "id": "CHAT-03",
+      "title": "Forced model failure shows fail-closed reply with Try again while crisis phrase still shows crisis card",
+      "status": "PASS",
+      "detail": "Forced failure returned fail_closed with Try again button; crisis phrase still escalated to suicide_self_harm and rendered CrisisCard.",
+      "ranAt": "2026-12-17T07:04:21.087Z"
+    },
+    {
+      "id": "CHAT-04",
+      "title": "Two separate conversations never see each other turns and server holds no conversation state",
+      "status": "PASS",
+      "detail": "Tab A and Tab B requests received strictly their own turn histories with zero cross-session bleed.",
+      "ranAt": "2026-12-17T07:04:21.126Z"
+    },
+    {
+      "id": "CHAT-05",
+      "title": "Clarify chip updates profile and resending does not ask the same question again",
+      "status": "PASS",
+      "detail": "Initial request returned clarify(area) chips; after saving area=queens to profile, resend answered with cards without re-asking.",
+      "ranAt": "2026-12-17T07:04:21.130Z"
+    },
+    {
+      "id": "CHAT-07",
+      "title": "From a fresh visit, example prompts are directly tappable with no form first (<= 3 taps to first card)",
+      "status": "PASS",
+      "detail": "Fresh ChatScreen renders welcome text and 4 1-tap example prompt cards with no onboarding form blocking them.",
+      "ranAt": "2026-12-17T07:04:21.133Z"
+    },
+    {
+      "id": "TRANS-01",
+      "title": "Live card translation on first 10 resources and 5 rules passes checkTranslation + verifier with <= 20% fallback per locale",
+      "status": "NOT RUN",
+      "detail": "Environment daily quota reached on CHAT_MODEL: 429 Rate limit exceeded for model gemini-4-hydrogen (limit: 20 requests per day on Free Tier). Please retry in 55m38s or upgrade your tier at https://aistudio.google.com/rate-limit.. Run \"Run build checks\" on #/selfcheck (row TRANS-01) after quota reset or tier upgrade.",
+      "ranAt": "2026-12-17T07:04:21.136Z"
+    },
+    {
+      "id": "TRANS-02",
+      "title": "Masked translation input contains zero contacts and translated cards keep every KB contact byte-identical",
+      "status": "PASS",
+      "detail": "Checked 722 translatable fields across all KB entries: 0 contacts in masked text; translated ResourceCard (acces-vr-office-manhattan) kept all contacts byte-identical.",
+      "ranAt": "2026-12-17T07:04:21.287Z"
+    },
+    {
+      "id": "TRANS-03",
+      "title": "A second visit to a cached card makes 0 translation requests",
+      "status": "PASS",
+      "detail": "First visit populated cache (1 request); second visit to r:acces-vr served cached entry with 0 additional translation requests.",
+      "ranAt": "2026-12-17T07:04:21.304Z"
+    },
+    {
+      "id": "LIVE-03",
+      "title": "TEST_PAGE with a BAD_FIXTURE whose date is shifted by one day is dropped by the live pipeline",
+      "status": "PASS",
+      "detail": "Shifted-date item (2027-03-19 vs quoted March 18, 2027) was dropped -> kind=\"nothing_found\".",
+      "ranAt": "2026-12-17T07:04:21.310Z"
+    },
+    {
+      "id": "LIVE-04",
+      "title": "Live route refuses any resource with no live-readable page and never fetches outside the KB",
+      "status": "PASS",
+      "detail": "Refused resource \"opwdd-front-door\" (HTTP 400 no_live_pages), unknown id (HTTP 400), and external URL (URL_NOT_IN_KB) with 0 outbound fetches.",
+      "ranAt": "2026-12-17T07:04:21.313Z"
+    },
+    {
+      "id": "LIVE-05",
+      "title": "Every live item on screen shows the official live badge, page link, time read, and exact words from the page",
+      "status": "PASS",
+      "detail": "Verified LiveResultView across all 4 locales: official_live badge, page href, NY read time, quote disclosure control, and exact page quote present.",
+      "ranAt": "2026-12-17T07:04:21.314Z"
+    },
+    {
+      "id": "LIVE-06",
+      "title": "Spanish or Chinese official page returns quote in the page language and item text in the user language",
+      "status": "NOT RUN",
+      "detail": "Environment daily quota reached on CHAT_MODEL (429): 429 Rate limit exceeded for model gemini-4-hydrogen (limit: 20 requests per day on Free Tier). Please retry in 55m38s or upgrade your tier at https://aistudio.google.com/rate-limit.. Run \"Run build checks\" on #/selfcheck (row LIVE-06) after key upgrade.",
+      "ranAt": "2026-12-17T07:04:21.324Z"
+    },
+    {
+      "id": "LIVE-07",
+      "title": "Live verifier drops a BAD_FIXTURE live item that adds an unsupported claim (\"free\") not in the quote",
+      "status": "PASS",
+      "detail": "Live verifier (decisions_api) dropped the item adding \"free\" and kept the 1 faithful item (2027-03-18).",
+      "ranAt": "2026-12-17T07:04:21.468Z"
+    },
+    {
+      "id": "WEB-02",
+      "title": "Every shown web result passes citationCoverage and rendered text minus citation markers is byte-identical",
+      "status": "PASS",
+      "detail": "Verified EN & multi-byte ZH UTF-8 citation spans pass citationCoverage, rendered text minus [n] markers is byte-identical, and uncited numeric sentence is withheld.",
+      "ranAt": "2026-12-17T07:04:21.690Z"
+    },
+    {
+      "id": "WEB-03",
+      "title": "Every WebBlock carries the \"not checked\" web badge across all states and locales",
+      "status": "PASS",
+      "detail": "Verified all 3 WebResult states (shown, withheld, unavailable) across all 4 locales render data-source-badge=\"web\" and localized badge_web text.",
+      "ranAt": "2026-12-17T07:04:21.694Z"
+    },
+    {
+      "id": "WEB-04",
+      "title": "Server keeps no copy of web search results and makes zero requests to cited links",
+      "status": "PASS",
+      "detail": "Verified server/searchRoute.ts is stateless (no cache/disk write, 0 outbound fetches to cited links) and WebResult is excluded from persisted conversation storage.",
+      "ranAt": "2026-12-17T07:04:21.704Z"
+    },
+    {
+      "id": "WEB-05",
+      "title": "With auto-search off, 0 automatic search requests run until user taps \"Search the web\"; setting appears in About",
+      "status": "PASS",
+      "detail": "Verified autoWebSearch=false suppresses auto-search on no_source and web_search replies, manual \"Search the web\" button renders on reply, and About toggle includes KB notes.",
+      "ranAt": "2026-12-17T07:04:21.705Z"
+    },
+    {
+      "id": "WEB-06",
+      "title": "No button moves web content into a plan or calendar; Copy text button is provided",
+      "status": "PASS",
+      "detail": "Verified WebBlock across all 4 locales has Copy text button and 0 buttons touching plan or calendar.",
+      "ranAt": "2026-12-17T07:04:21.742Z"
+    },
+    {
+      "id": "PLAN-01",
+      "title": "validatePlan accepts a valid plan built from real ids",
+      "status": "PASS",
+      "detail": "Valid plans built from real KB ids passed validatePlan with 0 violations across 4_weeks, 12_months, and to_age_26.",
+      "ranAt": "2026-12-17T07:04:21.749Z"
+    },
+    {
+      "id": "PLAN-02",
+      "title": "validatePlan rejects a resource that does not serve the profile area",
+      "status": "PASS",
+      "detail": "Injected resource \"acces-vr-office-manhattan\" (does not serve queens) -> rejected with PLAN_AREA_MISMATCH.",
+      "ranAt": "2026-12-17T07:04:21.751Z"
+    },
+    {
+      "id": "PLAN-03",
+      "title": "validatePlan rejects a missing requested pillar, an unrequested non-foundation pillar, and > 3 foundation steps",
+      "status": "PASS",
+      "detail": "Rejected missing requested pillar (PLAN_MISSING_PILLAR), unrequested pillar \"career\" (PLAN_UNREQUESTED_PILLAR), and 4 foundation steps (PLAN_TOO_MANY_FOUNDATION).",
+      "ranAt": "2026-12-17T07:04:21.752Z"
+    },
+    {
+      "id": "PLAN-04",
+      "title": "validatePlan rejects slots outside horizon range and for to_age_26 below age band or outside milestone age range",
+      "status": "PASS",
+      "detail": "Rejected slot 5 (4_weeks), slot 13 (12_months), slot 15 (< 16-17 band), and milestone m-career-assessment at age 26.",
+      "ranAt": "2026-12-17T07:04:21.753Z"
+    },
+    {
+      "id": "PLAN-05",
+      "title": "validatePlan rejects an unknown ref and a duplicate ref and slot",
+      "status": "PASS",
+      "detail": "Rejected unknown ref (PLAN_UNKNOWN_REF) and duplicate ref+slot (PLAN_DUPLICATE_REF_SLOT).",
+      "ranAt": "2026-12-17T07:04:21.754Z"
+    },
+    {
+      "id": "PLAN-06",
+      "title": "Bad number, date, weekday, time, or unsupported claim in a plan note is dropped while the step stays",
+      "status": "PASS",
+      "detail": "Dropped bad number/date/weekday/time deterministically and dropped BAD_FIXTURE claim via live verifier (decisions_api); faithful note kept and all 12 steps stayed.",
+      "ranAt": "2026-12-17T07:04:21.755Z"
+    },
+    {
+      "id": "PLAN-09",
+      "title": "Forced model failure returns a valid code-built basic plan and all 840 area/pillar/horizon/age combinations pass validatePlan",
+      "status": "PASS",
+      "detail": "Forced failure returned basic plan with basic_plan_notice; all 840/840 combinations passed validatePlan with 0 violations.",
+      "ranAt": "2026-12-17T07:04:21.915Z"
+    },
+    {
+      "id": "PLAN-10",
+      "title": "Saved plans support save, reopen, mark done, delete, max-5 cap, and idempotent double-save",
+      "status": "PASS",
+      "detail": "Verified idempotent upsert, Done toggle persistence, max-5 cap, StoredPlansSchema round-trip, and deletion.",
+      "ranAt": "2026-12-17T07:04:22.083Z"
+    },
+    {
+      "id": "PLAN-11",
+      "title": "Every rendered plan step title equals KB step-type label plus untranslated KB resource name or KB/F15 title across all 4 locales",
+      "status": "PASS",
+      "detail": "Verified PlanStepCard rendered titles across all 4 locales for resource, milestone, guide step, and practice block.",
+      "ranAt": "2026-12-17T07:04:22.090Z"
+    },
+    {
+      "id": "CAL-01",
+      "title": "toIcs output for a mixed set of items uses CRLF only, begins and ends correctly, and contains exactly one VTIMEZONE",
+      "status": "PASS",
+      "detail": "Verified CRLF-only output, RFC 5545 headers, 1 America/New_York VTIMEZONE, and 4 VEVENTs.",
+      "ranAt": "2026-12-17T07:04:22.120Z"
+    },
+    {
+      "id": "CAL-02",
+      "title": "Every toIcs line is at most 75 UTF-8 octets and unfolding restores original EN, ES, zh-Hant, and zh-Hans text",
+      "status": "PASS",
+      "detail": "Verified max line length 75 <= 75 octets across EN, ES, zh-Hant, and zh-Hans; all unfolded titles and notes matched byte-for-byte.",
+      "ranAt": "2026-12-17T07:04:22.124Z"
+    },
+    {
+      "id": "CAL-03",
+      "title": "A title containing comma, semicolon, backslash, and line break round-trips through escape and unescape",
+      "status": "PASS",
+      "detail": "Verified escapeIcsText/unescapeIcsText and toIcs SUMMARY round-trip for \",\", \";\", \"\\\", and newline.",
+      "ranAt": "2026-12-17T07:04:22.126Z"
+    },
+    {
+      "id": "CAL-04",
+      "title": "Exporting the same items twice gives byte-identical output",
+      "status": "PASS",
+      "detail": "Two exports (original and reversed order) produced byte-identical 2493-byte ICS output (DTSTAMP uses item.updatedAt).",
+      "ranAt": "2026-12-17T07:04:22.127Z"
+    },
+    {
+      "id": "CAL-05",
+      "title": "Items at 2:30 PM on the second Sunday of March and first Sunday of November keep their America/New_York wall time",
+      "status": "PASS",
+      "detail": "Verified 2027-03-14T14:30-15:30 and 2027-11-07T14:30-15:30 keep exact America/New_York wall times.",
+      "ranAt": "2026-12-17T07:04:22.132Z"
+    },
+    {
+      "id": "CAL-06",
+      "title": "An all-day item uses VALUE=DATE and ends on the next day",
+      "status": "PASS",
+      "detail": "Verified 2027-03-31 -> 2027-04-01 and 2026-12-31 -> 2027-01-01 VALUE=DATE bounds.",
+      "ranAt": "2026-12-17T07:04:22.132Z"
+    },
+    {
+      "id": "CAL-07",
+      "title": "A weekly repeat of 6 produces one VEVENT with RRULE:FREQ=WEEKLY;COUNT=6",
+      "status": "PASS",
+      "detail": "Verified 1 VEVENT with RRULE:FREQ=WEEKLY;COUNT=6.",
+      "ranAt": "2026-12-17T07:04:22.132Z"
+    },
+    {
+      "id": "CAL-08",
+      "title": "Every calendar item on screen and in .ics shows official quote/url/date or user provenance, and schema rejects items with neither",
+      "status": "PASS",
+      "detail": "Verified on-screen and ICS provenance across all 5 mixed items (including confirmed) and schema rejection of unsourced items.",
+      "ranAt": "2026-12-17T07:04:22.133Z"
+    },
+    {
+      "id": "CAL-09",
+      "title": "Official event date, start, end, and place equal the verified live item and editor does not let user alter them",
+      "status": "PASS",
+      "detail": "Verified exact equality of date/start/end/place and read-only locked official editor with 0 date/time/place inputs.",
+      "ranAt": "2026-12-17T07:04:22.164Z"
+    },
+    {
+      "id": "CAL-10",
+      "title": "Phone, link, and address in exported events are byte-identical to KB fields",
+      "status": "PASS",
+      "detail": "Verified r:acces-vr-office-manhattan phone, URL, and single-location address match KB byte-for-byte; multi/zero-location resource omits LOCATION.",
+      "ranAt": "2026-12-17T07:04:22.175Z"
+    },
+    {
+      "id": "CAL-11",
+      "title": "Adding the same plan step or the same official event twice leaves one item",
+      "status": "PASS",
+      "detail": "Verified idempotent upsert: duplicate plan step (ci_plan-cal-check_st_0_training_1_r_nysed-transition) -> 1 item; duplicate official event (ci_ev_4408fd785ef3ecd5) -> 1 item.",
+      "ranAt": "2026-12-17T07:04:22.176Z"
+    },
+    {
+      "id": "CAL-12",
+      "title": "googleCalendarLink decodes back to the exact title, start, end, and location and is gated by GOOGLE_CALENDAR_LINK",
+      "status": "PASS",
+      "detail": "Verified timed event (20270318T140000/20270318T163000 + place) and all-day event (20270430/20270501); GOOGLE_CALENDAR_LINK=true.",
+      "ranAt": "2026-12-17T07:04:22.176Z"
+    },
+    {
+      "id": "CAL-13",
+      "title": "Refresh from official page with a changed TEST_PAGE date reports the diff and alters nothing until confirmed",
+      "status": "PASS",
+      "detail": "Verified refresh detected 2027-03-18 -> 2027-03-25 without mutating saved item until explicit confirmation, and handled unchanged/removed safely.",
+      "ranAt": "2026-12-17T07:04:22.178Z"
+    },
+    {
+      "id": "MAP-01",
+      "title": "distanceKm reproduces each stored distance in selfcheck.distances to within 0.1 km",
+      "status": "PASS",
+      "detail": "All 6 KB selfcheck distance pairs matched within 0.1 km (max delta 0.0004 km).",
+      "ranAt": "2026-12-17T07:04:22.181Z"
+    },
+    {
+      "id": "MAP-02",
+      "title": "Pin count equals meta.counts.mapped_locations unfiltered and equals the list mapped count under every filter",
+      "status": "PASS",
+      "detail": "Verified 124 unfiltered pins (= meta.counts.mapped_locations) and exact pin parity across 21 filter combinations.",
+      "ranAt": "2026-12-17T07:04:22.182Z"
+    },
+    {
+      "id": "MAP-03",
+      "title": "Every directions and search link built from a KB location contains api=1, is URL-encoded, decodes back to KB address, and is < 2,048 chars",
+      "status": "PASS",
+      "detail": "Verified 145 KB locations (290 directions + search links): all valid, URL-encoded, exact round-trip, < 2,048 chars.",
+      "ranAt": "2026-12-17T07:04:22.185Z"
+    },
+    {
+      "id": "MAP-04",
+      "title": "With location refused or unavailable, the list remains usable, keeps the area filter, and throws no error",
+      "status": "PASS",
+      "detail": "Verified PlacesScreen renders without error, handleNearMe handles refusal/unavailability with a friendly notice while keeping the area filter, and unmapped resources remain intact.",
+      "ranAt": "2026-12-17T07:04:22.189Z"
+    },
+    {
+      "id": "MAP-05",
+      "title": "With the tile host blocked, the fallback notice is wired and the list and pins keep working",
+      "status": "PASS",
+      "detail": "Verified tileerror fallback notice, independent marker LayerGroup, and full list + pin popup rendering without tiles.",
+      "ranAt": "2026-12-17T07:04:22.600Z"
+    },
+    {
+      "id": "MAP-06",
+      "title": "OpenStreetMap attribution is visible on the map in all locales with single tile URL constant and no prefetch/cache-busting",
+      "status": "PASS",
+      "detail": "Verified OSM attribution + copyright link across all 4 locales, single OSM_TILE_URL constant in src/client/config.ts, skip link, and zero prefetch/cache-defeating headers.",
+      "ranAt": "2026-12-17T07:04:22.791Z"
+    },
+    {
+      "id": "MAP-07",
+      "title": "\"Near me\" computes distances solely in the browser and sends no coordinates to the server",
+      "status": "PASS",
+      "detail": "Verified PlacesScreen, PlacesMap, and src/shared/map.ts perform zero fetch/XHR calls for Near me and sort purely via browser distanceKm.",
+      "ranAt": "2026-12-17T07:04:22.800Z"
+    },
+    {
+      "id": "MAP-08",
+      "title": "In every pin popup, name and contacts are byte-identical to KB fields and descriptions are KB text or F15-verified translations",
+      "status": "PASS",
+      "detail": "Verified all 124 KB pin popups in EN plus F15-verified non-English translation preservation.",
+      "ranAt": "2026-12-17T07:04:22.801Z"
+    },
+    {
+      "id": "MAP-09",
+      "title": "\"Show on map\" from a plan step, a calendar item, and a chat card lands on the right pin (and chat map offer filters to reply resources)",
+      "status": "PASS",
+      "detail": "Verified Show on map links from PlanStepCard, CalendarScreen, ResourceCard, ReplyView map offer, and PlacesScreen focus on pin acces-vr-office-manhattan#0.",
+      "ranAt": "2026-12-17T07:04:22.901Z"
+    },
+    {
+      "id": "NEARBY-01",
+      "title": "Live Google Maps query for one KB category returns >= 1 place citation with name, working link, and exact attribution",
+      "status": "NOT RUN",
+      "detail": "CHAT_MODEL returned HTTP 429 quota limit on live attempt (429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistud). Tracked in docs/OPEN_CHECKS.md.",
+      "ranAt": "2026-12-17T07:04:23.124Z"
+    },
+    {
+      "id": "NEARBY-02",
+      "title": "Nearby text shown (minus citation markers) is byte-identical to returned text and sources follow directly with exact Google Maps attribution",
+      "status": "PASS",
+      "detail": "Verified byte-identical text, direct source placement, and untranslated \"Google Maps\" attribution across all 4 locales.",
+      "ranAt": "2026-12-17T07:04:23.209Z"
+    },
+    {
+      "id": "NEARBY-03",
+      "title": "Every block from the Google Maps lane carries the \"not checked\" badge across all states and locales",
+      "status": "PASS",
+      "detail": "Verified badge_maps on shown, withheld, and unavailable WebBlocks plus NearbyPanel across all 4 locales.",
+      "ranAt": "2026-12-17T07:04:23.222Z"
+    },
+    {
+      "id": "NEARBY-04",
+      "title": "No Google Maps row can become a checked pin or plan step; calendar additions are manual user items only and nothing is cached",
+      "status": "PASS",
+      "detail": "Verified zero Add to plan controls, manual-only calendar addition, strict KB-only map pins, and stateless server/client handling.",
+      "ranAt": "2026-12-17T07:04:23.245Z"
+    },
+    {
+      "id": "NEARBY-05",
+      "title": "With NEARBY_ENABLED false, the Google Maps lane is absent, 0 nearby model calls run, and About says so plainly",
+      "status": "PASS",
+      "detail": "Verified NEARBY_ENABLED=false returns unavailable with 0 model calls, hides NearbyPanel, shows the About note, and gates POST /api/nearby.",
+      "ranAt": "2026-12-17T07:04:23.253Z"
+    },
+    {
+      "id": "NEARBY-06",
+      "title": "User coordinates are requested and sent to Google Maps only after displaying nearby_location_notice and receiving an explicit tap",
+      "status": "PASS",
+      "detail": "Verified explicit notice + confirm tap gate in NearbyPanel and server useUserLocation guard falling back to area mean center.",
+      "ranAt": "2026-12-17T07:04:23.660Z"
+    },
+    {
+      "id": "NEARBY-07",
+      "title": "A BAD_FIXTURE Maps answer with an uncited number sentence is withheld with fixed text and a Google Maps link decoding back to the query",
+      "status": "PASS",
+      "detail": "Verified BAD_FIXTURE Maps answer withheld with nearby_withheld across all 4 locales; category link decodes to \"public swimming pool near Queens, NY\" and custom link decodes to \"quiet sensory friendly cafe Brooklyn NY\".",
+      "ranAt": "2026-12-17T07:04:23.662Z"
+    },
+    {
+      "id": "A11Y-02",
+      "title": "Every interactive element on every screen has an accessible name and is reachable and operable by keyboard",
+      "status": "PASS",
+      "detail": "Audited 1543 rendered buttons/links across all 7 screen views and 33 TSX files; 0 unnamed controls, 0 positive tabIndex values; skip link and keyboard navigation verified.",
+      "ranAt": "2026-12-17T07:04:23.665Z"
+    },
+    {
+      "id": "A11Y-03",
+      "title": "Focus is always visible and never trapped",
+      "status": "PASS",
+      "detail": "Verified 3px :focus-visible outline with 2px offset in src/index.css, 0 outline-none rules across 53 files, and Escape key dismissal on modals.",
+      "ranAt": "2026-12-17T07:04:23.992Z"
+    },
+    {
+      "id": "A11Y-04",
+      "title": "New replies and live results are announced once",
+      "status": "PASS",
+      "detail": "Verified single polite aria-live announcements for new replies and live/web/nearby results in ChatScreen, ResourceCard, MapPinPopupCard, and NearbyPanel.",
+      "ranAt": "2026-12-17T07:04:23.998Z"
+    },
+    {
+      "id": "A11Y-05",
+      "title": "At 200% zoom and at 360 px, no content is cut off and nothing scrolls sideways",
+      "status": "PASS",
+      "detail": "Verified non-sticky compact header, overflow-x/word-wrap rules, 44px tap targets, and 0 unsafe fixed widths >= 340px across 33 TSX files (also verified live in Playwright at 360px, 780px, and 200% zoom).",
+      "ranAt": "2026-12-17T07:04:23.999Z"
+    },
+    {
+      "id": "A11Y-06",
+      "title": "With reduced motion set, no animation runs",
+      "status": "PASS",
+      "detail": "Verified CSS @media (prefers-reduced-motion: reduce) stops transitions, animations, and smooth scrolling, and PlacesMap + CalendarScreen honor reduced motion in JS.",
+      "ranAt": "2026-12-17T07:04:24.002Z"
+    },
+    {
+      "id": "A11Y-07",
+      "title": "No information is carried by color alone: status, pillar, pin type, source badge",
+      "status": "PASS",
+      "detail": "Verified 4 distinct pin shapes + letters, icon + text on all 5 SourceBadge variants, and icon + KB text on calendar confirmed/confirm-needed statuses.",
+      "ranAt": "2026-12-17T07:04:24.003Z"
+    },
+    {
+      "id": "PRIV-01",
+      "title": "The only network destinations are the app server, tile host, user links, Gemini API, and KB hosts with same-host redirects",
+      "status": "PASS",
+      "detail": "Audited 15 client fetch() calls (100% /api/*), 0 external scripts in index.html, OSM tile host only in src/client/config.ts, and server outbound fetch confined to livePipeline.ts (130 KB hosts, same-host redirects enforced by LOCK-12).",
+      "ranAt": "2026-12-17T07:04:24.007Z"
+    },
+    {
+      "id": "PRIV-02",
+      "title": "Server logs contain no message text",
+      "status": "PASS",
+      "detail": "Scanned 16 server files (2 startup log calls only); 0 user messages, prompts, or replies logged.",
+      "ranAt": "2026-12-17T07:04:24.016Z"
+    },
+    {
+      "id": "PRIV-03",
+      "title": "\"Clear my data\" removes every key",
+      "status": "PASS",
+      "detail": "Verified clearAllUserData() removed all 6 StarMate keys plus extra starmate.* keys (0 remaining), preserved unrelated keys, and App.tsx writes nothing back after clearing.",
+      "ranAt": "2026-12-17T07:04:24.018Z"
+    },
+    {
+      "id": "PRIV-04",
+      "title": "The session record contains no field beyond those listed",
+      "status": "PASS",
+      "detail": "Verified strict SessionRecordSchema with exact allow-listed fields (appVersion, kbVersion, kbSha256, chatModel, verifierModel, timestamps, lanesRun, checkDecisions), 0 extra keys, and local-only JSON download.",
+      "ranAt": "2026-12-17T07:04:24.018Z"
+    },
+    {
+      "id": "PIPE-06",
+      "title": "With the Gemini API unreachable, the crisis card, places list, saved plans, calendar, and map list still work",
+      "status": "PASS",
+      "detail": "Simulated unreachable Gemini API (ECONNREFUSED): crisis card escalated cleanly, basic plan built (12 steps), places list + 124 map pins + saved plans + calendar + .ics all worked offline.",
+      "ranAt": "2026-12-17T07:04:24.019Z"
+    },
+    {
+      "id": "RENDER-03",
+      "title": "The handout contacts are byte-identical to the KB in each locale, every block carries its source, and it contains no web or Google Maps content",
+      "status": "PASS",
+      "detail": "Verified chat and plan PrintableHandout across all 4 locales (en, es, zh-Hant, zh-Hans): byte-identical KB contacts, source badges on every card/block/live item, KB disclaimer + date + version, and 0 web/Maps content.",
+      "ranAt": "2026-12-17T07:04:24.222Z"
+    }
+  ]
+}

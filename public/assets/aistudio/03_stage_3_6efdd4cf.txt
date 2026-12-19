@@ -1,0 +1,28 @@
+Re-read docs/STANDING_BRIEF.md first. If the project has docs/DESIGN_DIRECTION.md, re-read it too. Then do Stage 3 only.
+
+=== STAGE 3: CHAT FROM THE CHECKED KNOWLEDGE BASE ===
+
+Goal: a user can ask a question in English, Spanish or Chinese and get, in their own language, the right answer with cards, the right question back, the right limit, or the crisis card, with every fact tied to a checked source.
+
+Build:
+1. POST /api/chat: body is the profile, the last 8 turns as text and the new message. Call CHAT_MODEL through the Interactions API with the chat instructions and the KB index as the system instruction, the ModelReply schema as the response format, no tools, and store set to false. Run runChatPipeline. Return the Reply.
+2. #/chat, the home screen. First visit: the star says hello with the KB's welcome text, a one-line note of what StarMate is, and four example prompts from the KB for the current role as tappable cards. No form to fill in first.
+3. Message list. The user's bubble, then StarMate's reply. The contact card comes first, then the blocks through ModelText, each with a small badge that opens its sources, then the remaining cards. For "clarify": the KB's fixed question for that item with chips built from the KB lists. Tapping a chip saves it to the profile and resends the original question. For "limits_and_refer": the KB's fixed limit statement for that kind, then the blocks, then the referral cards. For "no_source": the KB's fixed sentence and the help-line cards, and from Stage 4 the web search block. For "off_topic": the KB's fixed sentence.
+4. The crisis card. Run crisisScreen on the text the moment the user sends it, before the network call. If it returns a route, show the CrisisCard at once at the top of the conversation and keep it pinned for the rest of the conversation. The model reply, if it arrives, goes below it.
+5. POST /api/translate and card translation as described in F15. When the locale is not English, the cards in a reply are translated in one request, and the cards on #/places as they come into view. They are shown in the user's language with the "translated" note from the KB, and each has a control that shows the English original. The name, phone, e-mail, address and link fields of a card are never sent for translation, and a contact detail inside a description travels as a marker (F15).
+6. Message box: a multiline input with a visible label, a Send button, the KB's one-line privacy reminder underneath, and a 1,500 character limit with a counter that appears near the limit. Enter sends and Shift+Enter makes a new line. While waiting: the thinking star and the option to cancel.
+7. The KB's fixed privacy reminder appears once per conversation when identifying_details_seen is true.
+8. "New conversation", and the conversation saved in local storage (F10).
+9. The Conversation checks on the Self-check screen for every stored test conversation whose route is "chat", with the "Unsourced items shown to the user" counter.
+
+Gate 3 checks (plus every earlier check):
+CHAT-01 every stored chat test conversation passes (section K6). Report passed over total, and list each failure with expected and got.
+CHAT-02 unsourced items shown to the user across all stored chat conversations: 0.
+CHAT-03 with the model call forced to fail, the user sees the fail-closed reply and a "Try again" button, and a crisis phrase still shows the crisis card.
+CHAT-04 two browser tabs with different conversations never see each other's turns. The server holds no conversation state.
+CHAT-05 a clarify chip saves to the profile, and the same question is not asked again in that conversation.
+CHAT-06 every reply's locale equals the expected locale in its stored test, and Chinese replies use the expected script.
+CHAT-07 from a fresh visit, an example prompt reaches a first card in at most three taps.
+TRANS-01 (live call) for the first 10 resources and the first 5 rules in KB order, in each non-English locale, each translated field either passes checkTranslation and the verifier or is shown in English under the "English original" label. Report how many fields fell back in each locale. More than one field in five falling back is a FAIL. TRANS-02 the text sent to the model for translation contains nothing that findContacts detects, and every contact detail on a translated card is byte-identical to the KB. TRANS-03 a second visit to the same card makes no translation request.
+
+Then post the gate report and stop.

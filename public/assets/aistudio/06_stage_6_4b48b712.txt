@@ -1,0 +1,29 @@
+Re-read docs/STANDING_BRIEF.md first. If the project has docs/DESIGN_DIRECTION.md, re-read it too. Then do Stage 6 only.
+
+=== STAGE 6: CALENDAR ===
+
+Goal: a user can put real events from official pages and their own plan blocks on one calendar, see them by month, and take them to the calendar they already use, with no sign-in. Every date on the calendar shows where it came from (Rule Zero, Z6).
+
+Build:
+1. Three ways onto the calendar.
+   - An official event: "Add to calendar" on a verified event item from the official live lane. The date, the times and the place come from the verified item and cannot be edited into something else: to change them, the user makes their own item. The item keeps the page address, the exact words from the page and the time read.
+   - A plan block: "Add to calendar" on a plan step or a ResourceCard. The user picks the date, an optional start time, the length and an optional repeat. For a 4-week or 12-month plan, suggest a date inside the step's week or month, counted from the day the plan was made, never in the past. For a "through age 26" step, suggest no date. Adding the same plan step again opens the existing item.
+   - "Add my own": title, date, time, length, repeat.
+2. Every item starts as "confirm_needed". An official event shows the KB's fixed label for dates read from an official page, with the date it was read and the source link. A plan block shows the KB's fixed label asking the user to confirm the day and time with the provider. The user switches an item to "confirmed" after speaking with the provider. The states differ by icon and words, not by color alone.
+3. #/calendar: a month grid and an agenda list of the same items, a switch between them, previous and next month, "Today". On phones the agenda list is the default. Tapping an item opens its editor: status, note, delete (confirm first), a link to the card or page it came from, and for items the user dated, the date, time, length and repeat.
+4. "Refresh from the official page" on an official event runs the live lane again. If the event is still there with the same date and time, update the time read. If it changed or is gone, tell the user what changed and let them decide. Never change a calendar item silently.
+5. Export. "Download calendar file" for all items or for one item, written by toIcs. "Add to Google Calendar" on each item, written by googleCalendarLink. "Print month".
+6. toIcs follows RFC 5545 exactly:
+   - CRLF line endings. BEGIN:VCALENDAR, VERSION:2.0, PRODID:-//StarMate//Plan Calendar//EN, CALSCALE:GREGORIAN, METHOD:PUBLISH.
+   - One VTIMEZONE for America/New_York: DAYLIGHT with TZOFFSETFROM:-0500, TZOFFSETTO:-0400, TZNAME:EDT, DTSTART:20070311T020000, RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU; STANDARD with TZOFFSETFROM:-0400, TZOFFSETTO:-0500, TZNAME:EST, DTSTART:20071104T020000, RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU.
+   - One VEVENT per item, sorted by date, start, id. UID is the item id plus "@starmate". DTSTAMP is the item's updatedAt in UTC, never the export time. Timed items use DTSTART;TZID=America/New_York and DTEND;TZID=America/New_York in local wall time. All-day items use DTSTART;VALUE=DATE and DTEND;VALUE=DATE with the next day. RRULE:FREQ=WEEKLY;COUNT=n or FREQ=MONTHLY;COUNT=n for repeats. STATUS:TENTATIVE for confirm_needed and STATUS:CONFIRMED for confirmed.
+   - SUMMARY is the item's title. DESCRIPTION is, in order and each on its own line: the KB's fixed label for the item's kind when the status is confirm_needed; for an official event, the page address and the date read; the KB phone and link of the resource when there is one; the user's note. LOCATION is the place from the verified item, or the KB address when the resource has exactly one location with an address. Otherwise there is no LOCATION line. URL is the page address for an official event.
+   - Escape backslash, semicolon and comma with a backslash, and write a line break inside a value as \n.
+   - Fold every line longer than 75 octets by inserting CRLF and one space, and never split a multi-byte UTF-8 character.
+7. googleCalendarLink builds a calendar.google.com event-template link (action=TEMPLATE with text, dates, ctz=America/New_York, details and location, all URL-encoded). This link format is in wide use, but it is not in the documentation set of section M. Keep it in one function behind the flag GOOGLE_CALENDAR_LINK in the client config, so it can be switched off without touching anything else.
+
+Gate 6 checks (plus every earlier check):
+CAL-01 toIcs output for a mixed set of items uses CRLF only, begins and ends correctly, and contains exactly one VTIMEZONE. CAL-02 every line is at most 75 octets, and unfolding the file restores the original values, including for Chinese and Spanish text. CAL-03 a title containing a comma, a semicolon, a backslash and a line break round-trips through escape and unescape. CAL-04 exporting the same items twice gives identical bytes. CAL-05 an item at 2:30 PM on the second Sunday of March and one on the first Sunday of November keep their wall time. CAL-06 an all-day item ends on the next day. CAL-07 a weekly repeat of 6 produces one VEVENT with COUNT=6.
+CAL-08 every item on screen and in the file shows where its date came from: a verified quote with its page address and date read, or the user. No item exists with neither. CAL-09 an official event's date, start, end and place equal those of the verified item it came from, and its editor does not let the user alter them. CAL-10 phone, link and address in an exported event are byte-identical to the KB fields. CAL-11 adding the same plan step or the same official event twice leaves one item. CAL-12 the Google Calendar link for an item decodes back to the same title, start, end and location. CAL-13 "Refresh from the official page" with a TEST_PAGE whose date changed reports the change and alters nothing until the user confirms.
+
+Then post the gate report and stop.

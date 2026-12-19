@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --color-page: #FFF8EE;
+  --color-card: #FFFFFF;
+  --color-ink: #1F2A44;
+  --color-muted: #4A5568;
+  --color-primary: #2F5DA8;
+  --color-primary-pressed: #234A87;
+  --color-starmate-bubble: #EAF1FF;
+  --color-user-bubble: #FFE9D6;
+  --color-border: #737F93;
+  --color-confirmed-bg: #E3F5EE;
+  --color-confirmed-text: #14503D;
+  --color-confirm-needed-bg: #FFF4D6;
+  --color-confirm-needed-text: #6B4E00;
+  --color-crisis-bg: #FEF3F2;
+  --color-crisis-text: #7A271A;
+  --color-crisis-button: #B42318;
+  --color-star-yellow: #FFC83D;
+  --radius-card: 16px;
+  --radius-chip: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 17px;
+  line-height: 1.6;
+  background-color: var(--color-page);
+  color: var(--color-ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Noto Sans TC",
+    "Noto Sans SC",
+    "PingFang TC",
+    "PingFang SC",
+    "Microsoft JhengHei",
+    "Microsoft YaHei",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-page);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+@layer components {
+  .sm-prose {
+    max-width: 65ch;
+    overflow-wrap: break-word;
+  }
+
+  .sm-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  .sm-chip {
+    border-radius: var(--radius-chip);
+  }
+
+  .sm-transition {
+    transition-property: opacity, transform, background-color, border-color, color;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+
+  .sm-btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-card);
+    border: 1px solid var(--color-primary);
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .sm-btn-primary:hover,
+  .sm-btn-primary:active {
+    background-color: var(--color-primary-pressed);
+    border-color: var(--color-primary-pressed);
+  }
+
+  .sm-btn-secondary {
+    background-color: var(--color-card);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border);
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .sm-btn-secondary:hover,
+  .sm-btn-secondary:active {
+    background-color: var(--color-starmate-bubble);
+  }
+
+  .sm-btn-crisis {
+    background-color: var(--color-crisis-button);
+    color: var(--color-card);
+    border: 1px solid var(--color-crisis-button);
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .sm-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-transition,
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sm-map-container .leaflet-container {
+  background-color: var(--color-starmate-bubble);
+  color: var(--color-ink);
+  font-family: inherit;
+}
+
+.sm-map-container .leaflet-control-zoom a {
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  border-color: var(--color-border);
+  width: 38px;
+  height: 38px;
+  line-height: 36px;
+  font-weight: 700;
+}
+
+.sm-map-container .leaflet-control-zoom a:hover {
+  background-color: var(--color-starmate-bubble);
+  color: var(--color-primary);
+}
+
+.sm-map-container .leaflet-control-attribution {
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+}
+
+.sm-map-container .leaflet-control-attribution a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.sm-leaflet-pin-icon {
+  background: transparent;
+  border: 0;
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background-color: var(--color-card);
+    color: var(--color-ink);
+    font-size: 12pt;
+    line-height: 1.45;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .sm-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
+  }
+}

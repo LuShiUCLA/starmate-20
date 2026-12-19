@@ -1,0 +1,6 @@
+{
+  "name": "StarMate",
+  "description": "First-step guide for adults helping a young person with autism move into adulthood in Greater New York.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

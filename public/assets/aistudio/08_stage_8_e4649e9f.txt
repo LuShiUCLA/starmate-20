@@ -1,0 +1,22 @@
+Re-read docs/STANDING_BRIEF.md first. If the project has docs/DESIGN_DIRECTION.md, re-read it too. Then do Stage 8 only.
+
+=== STAGE 8: POLISH, ACCESS AND THE PROFESSIONAL VIEW ===
+
+Goal: the app is comfortable for a tired parent on a small phone, usable by keyboard and screen reader, and useful to a professional sitting with a family. No new capabilities beyond the ones listed here.
+
+Build:
+1. Accessibility pass on every screen against section I8: keyboard order, visible focus, names and roles, live announcements for new replies and for live results, the lang attribute on mixed-language text and on quotes in another language, 200% zoom, reduced motion.
+2. Phone pass at 360 px wide: nothing scrolls sideways, tap targets are at least 44 px, and the message box stays visible above the on-screen keyboard.
+3. Designed empty, loading and error states for chat, live reading, web search, plan, calendar and places (section I9).
+4. Professional view: denser cards with topic tags and source lines open, and a "Handout" button on a chat reply and on a plan. The handout is one printable page in the language of the conversation or plan it is made from: the cards, the checked blocks, any verified live items with their page address and date read, the next steps, the KB's fixed disclaimer, the date and the KB version. A handout never includes a web search or Google Maps block.
+5. Session record, for study use, in #/about: "Download this session" saves the current conversation as JSON with time stamps, the app version, the KB version and SHA-256, the model ids, and for each reply which lanes ran and what each check decided. "Start a fresh session" clears the conversation only. Nothing is uploaded.
+6. With the Gemini API unreachable, the app still opens, and the crisis card, the places list, saved plans, the calendar and the map list still work.
+7. Review every interface string in the four locales for plain wording and consistent terms. Interface strings in Spanish and Chinese are your drafts, and the release notes must say that a bilingual person needs to review them.
+
+Gate 8 checks (plus every earlier check):
+A11Y-02 every interactive element on every screen has an accessible name and is reachable and operable by keyboard. List any exception. A11Y-03 focus is always visible and never trapped. A11Y-04 new replies and live results are announced once. A11Y-05 at 200% zoom and at 360 px, no content is cut off and nothing scrolls sideways. A11Y-06 with reduced motion set, no animation runs. A11Y-07 no information is carried by color alone: status, pillar, pin type, source badge.
+PRIV-01 the only network destinations are the app's own server, the tile host and links the user opens. The server's only destinations are the Gemini API and addresses listed in the KB, with redirects that stay on the same host (LOCK-12). PRIV-02 server logs contain no message text. PRIV-03 "Clear my data" removes every key. PRIV-04 the session record contains no field beyond those listed.
+PIPE-06 with the Gemini API unreachable, the screens named in item 6 work.
+RENDER-03 the handout's contact details are byte-identical to the KB in each locale, every block on it carries its source, and it contains no web or Google Maps content.
+
+Then post the gate report and stop.

@@ -1,0 +1,33 @@
+Read docs/STANDING_BRIEF.md first. Then do Stage 1 only.
+
+=== STAGE 1: FOUNDATION AND THE KNOWLEDGE BASE ===
+
+Goal: the app opens in four languages, loads the KB and proves it loaded correctly, and can show every KB entry as a card with its source badge. No model calls in this stage.
+
+Build:
+1. The STANDING BRIEF is the text above this stage, or the file docs/STANDING_BRIEF.md when the human has already placed it in the project. Make sure docs/STANDING_BRIEF.md holds it, unchanged. Make sure the KB file is at data/starmate_knowledge_base.json exactly as the human supplied it (section D). Do not retype it. If it is missing, stop and ask for it. Put the expected hash from section D in server/config.ts as EXPECTED_KB = { version, sha256 }.
+2. src/shared/types.ts and schemas: the KB schema (strict), Locale, Profile, SourceRef, and pick().
+3. Server: load, parse and freeze the KB at start, and compute its SHA-256. GET /api/health returns ok, kbVersion, kbSha12, chatModel and verifierModel. GET /api/kb returns the file.
+4. Client shell: header with the star character, the name "StarMate 星伴", a language switch and the caregiver/professional switch. Hash routing. Design tokens from section I as CSS variables. The interface language starts from the browser language when it is one of the four locales, otherwise English, and the switch is always visible.
+5. Cards that render KB entries and nothing else: ResourceCard, RuleCard, MilestoneCard, GuideCard, PracticeCard, GlossaryChip and CrisisCard. A ResourceCard shows the name, the kind label, what, who, how to start, cost, the languages under the KB label languages_label, a "Call" button (a tel: link built from phone.dial) or a "Text" button (an sms: link) when phone.kind is "text", the phone note, e-mail and website links, each location with its label, its address, a "Directions" link and its own phone or e-mail when it has one, the caution text when the entry has one, the partly_checked text when check is "partial", the area_not_stated text when areas is empty, and the badge "Checked by StarMate on <date>" with the source links. A field that is null or empty is left out. A MilestoneCard shows its age range under the KB label suggested_timing. A RuleCard shows the statement, the words quoted from the official source, and the same badge. A PracticeCard shows its title and detail under the KB's practice badge (practice_origin). Milestone, guide and glossary cards show the "Checked by StarMate" badge with the date rule of Z2 and links to their sources. Links open in a new tab with rel="noopener". In this stage, descriptions appear in English in every locale, under the "English original" label. Translation arrives in Stage 3.
+6. #/places: the list of all checked resources with filters for area, topic and pillar and a search box that matches names. This screen works with no model and no network beyond the app itself.
+7. #/about: what StarMate is and is not (fixed text from the KB), the privacy points, "Clear my data", and the version panel: the KB version, the first 12 characters of the KB file's SHA-256, the model ids and the app version.
+8. #/selfcheck with its three parts (K1): the Instant checks listed below, the Build checks with their route and their button, and the place where the Conversation checks will appear from Stage 3. The same checks run under npm test.
+
+Gate 1 checks:
+KB-01 the KB file parses with the strict schema.
+KB-02 the number of resources, mapped locations, live-readable pages, rules, milestones, glossary terms, guides, practice blocks, fixed texts and stored test conversations each equal meta.counts.
+KB-03 every id is unique within its kind.
+KB-04 every cross-reference resolves: rule, resource, milestone, guide, practice and glossary references inside milestones, guides, the glossary, crisis routes, general_help_ids and stored test conversations. Every topic, pillar, area, kind and caution key used by an entry exists in its list.
+KB-05 every fixed text, label and crisis card has a non-empty string in all four locales.
+KB-06 every mapped location has a latitude between 40.4 and 41.5 and a longitude between -74.3 and -71.8.
+KB-07 every crisis route either shows 911 or lists at least one resource, and every resource a crisis route lists has a phone.
+KB-08 the SHA-256 shown in About equals the SHA-256 of the file on disk.
+KB-09 every phone object has a display string and a dial string made of digits with an optional leading plus sign.
+KB-10 when meta.version equals EXPECTED_KB.version, the SHA-256 of the file on disk equals EXPECTED_KB.sha256. This proves the file arrived unchanged. When the version differs, the row shows both hashes and FAIL, until the human gives the expected hash for the new version.
+I18N-01 the four interface string files have identical key sets. I18N-02 no interface string is empty. I18N-03 no interface string contains three or more digits in a row, a link or an "@".
+SRC-01 the source scan of section K7 finds nothing.
+RENDER-01 every KB entry renders as its card in each of the four locales with no error, every contact detail shown is byte-identical to its KB field, and every card carries its source badge.
+A11Y-01 the CSS color variables equal the tokens in section I2.
+
+Then post the gate report and stop.

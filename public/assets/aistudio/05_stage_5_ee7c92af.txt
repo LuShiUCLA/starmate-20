@@ -1,0 +1,24 @@
+Re-read docs/STANDING_BRIEF.md first. If the project has docs/DESIGN_DIRECTION.md, re-read it too. Then do Stage 5 only.
+
+=== STAGE 5: PLANS FOR TRAINING, RECREATION AND CAREER ===
+
+Goal: a user can build a short-term plan (4 weeks), a medium-term plan (12 months) and a long-term roadmap (to age 26) across training, recreation and career, made of checked local entries.
+
+Build:
+1. #/plan with a short request form: pillar chips (one or more of training, recreation, career, all selected by default), horizon chips from the KB (the next 4 weeks, the next 12 months, through age 26), an optional interests box (200 characters, with the KB's privacy reminder), and area and age band chips shown only if the profile lacks them. Both are required before the request is sent.
+2. POST /api/plan: call CHAT_MODEL with the plan instructions and the KB index, the ModelPlan schema, no tools and store false. Then: zod parse -> validatePlan -> number check, findContacts, findSchedule and verifier on the intro and the notes -> build the Plan. A note that fails the number check or the verifier, or in which findContacts or findSchedule finds anything, is dropped and its step stays. One regeneration with the violations listed when validatePlan fails. If it still fails, or the model call itself fails, return a plan built by code alone, with no model text. For each requested pillar in turn, take the first three KB resources in KB order that list the pillar, serve the area and are not yet in this plan, each with step type "contact", and then the first KB practice block of that pillar, with step type "practice". The slot is the step's position within its pillar, 1 to 4, for "4_weeks" and "12_months", and the lower bound of the profile's age band for "to_age_26". Tell the user it is a basic plan, with the KB's fixed text basic_plan_notice.
+3. The plan board. "4 weeks" and "12 months" show sections by slot. "Through age 26" shows a vertical age timeline. Each step shows its pillar as an icon plus a word, its title (the KB's step-type label plus the KB name or title), a "Details" control that opens the full card with its badge, the note through ModelText, a "Done" checkbox, and for a resource with a live-readable page, "Check upcoming dates", which runs the official live lane of Stage 4 and lists the verified events under the step. Foundation steps appear in their own group, under the KB's fixed text foundation_notice. In a locale other than English, the titles and details of milestones, guide steps and practice blocks, and the descriptions on the cards, are translated through POST /api/translate under F15, with the English original one tap away. A resource's name is never translated.
+4. Up to 5 saved plans in local storage, each titled by its horizon and creation date, with open, delete (confirm first) and "Build again".
+5. "Print or save as PDF": a clean one-page layout per plan with the KB's fixed disclaimer, the date and the KB version.
+6. From a chat reply that offers "plan", a button opens #/plan with the pillars preselected.
+7. Self-check: the PLAN- checks and the stored test conversations whose route is "plan".
+
+Gate 5 checks (plus every earlier check):
+PLAN-01 validatePlan accepts a valid plan built from real ids. PLAN-02 it rejects a resource that does not serve the profile's area. PLAN-03 it rejects a plan that leaves out a requested pillar, a step whose pillar is neither requested nor "foundation", and a plan with more than 3 foundation steps. PLAN-04 it rejects a slot outside the horizon's range, and for "to_age_26" a slot below the age band or outside a milestone's age range. PLAN-05 it rejects an unknown ref and a duplicate ref and slot. PLAN-06 a note that contains a number not in its sources, or a date, weekday or time, is dropped.
+PLAN-07 every stored plan test conversation passes: each requested pillar is present, every entry serves the area, and the step count is 4 to 12.
+PLAN-08 unsourced items shown to the user across all stored plan conversations: 0.
+PLAN-09 with the model call forced to fail, the code-built basic plan appears, and it passes validatePlan for every area, every set of pillars, every horizon and every age band.
+PLAN-10 saving, reopening, marking done and deleting leave local storage valid, and saving the same plan twice does not duplicate it.
+PLAN-11 every step title on screen equals the KB's step-type label plus the KB name, or plus the KB title or its translation that passed the checks of F15.
+
+Then post the gate report and stop.
