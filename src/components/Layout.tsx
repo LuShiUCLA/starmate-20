@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { LOCALE_LABELS, t } from '../i18n';
 import { LOCALES, Locale, Role } from '../shared/types';
 import {
@@ -12,6 +12,177 @@ import {
 import { StarCharacter } from './StarCharacter';
 
 export type AppRoute = 'chat' | 'plan' | 'calendar' | 'places' | 'about' | 'selfcheck';
+
+interface RoleSlidingSwitchProps {
+  locale: Locale;
+  role: Role;
+  onRoleChange: (role: Role) => void;
+  className?: string;
+}
+
+const RoleSlidingSwitch: React.FC<RoleSlidingSwitchProps> = ({
+  locale,
+  role,
+  onRoleChange,
+  className = '',
+}) => {
+  const groupRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const caregiverRef = useRef<HTMLButtonElement>(null);
+  const professionalRef = useRef<HTMLButtonElement>(null);
+  const hasMeasuredRef = useRef(false);
+  const prevRoleRef = useRef<Role>(role);
+  const [isMeasured, setIsMeasured] = useState(false);
+
+  const updatePill = useCallback((targetRole: Role, animate: boolean) => {
+    const group = groupRef.current;
+    const pill = pillRef.current;
+    const activeBtn = targetRole === 'professional' ? professionalRef.current : caregiverRef.current;
+    if (!group || !pill || !activeBtn) return;
+
+    const btnRect = activeBtn.getBoundingClientRect();
+    if (btnRect.width === 0) return;
+
+    const groupRect = group.getBoundingClientRect();
+    const offsetX = btnRect.left - groupRect.left - group.clientLeft;
+
+    if (!animate || !hasMeasuredRef.current) {
+      pill.style.transitionDuration = '0ms';
+      pill.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+      pill.style.width = `${btnRect.width}px`;
+      void pill.offsetWidth;
+      pill.style.transitionDuration = '';
+    } else {
+      pill.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+      pill.style.width = `${btnRect.width}px`;
+    }
+
+    if (!hasMeasuredRef.current) {
+      hasMeasuredRef.current = true;
+      setIsMeasured(true);
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    const roleChanged = prevRoleRef.current !== role;
+    prevRoleRef.current = role;
+    updatePill(role, roleChanged);
+  }, [role, locale, updatePill]);
+
+  useEffect(() => {
+    const group = groupRef.current;
+    if (!group) return;
+
+    const sync = () => {
+      const btn = role === 'professional' ? professionalRef.current : caregiverRef.current;
+      if (!btn || btn.getBoundingClientRect().width === 0) {
+        hasMeasuredRef.current = false;
+        return;
+      }
+      updatePill(role, false);
+    };
+
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(sync) : null;
+    if (observer) {
+      observer.observe(group);
+      if (caregiverRef.current) observer.observe(caregiverRef.current);
+      if (professionalRef.current) observer.observe(professionalRef.current);
+    }
+    window.addEventListener('resize', sync);
+
+    let active = true;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (active) sync();
+      });
+    }
+
+    return () => {
+      active = false;
+      observer?.disconnect();
+      window.removeEventListener('resize', sync);
+    };
+  }, [role, locale, updatePill]);
+
+  const selectRole = (nextRole: Role, moveFocus = false) => {
+    if (nextRole !== role) {
+      onRoleChange(nextRole);
+    }
+    if (moveFocus) {
+      if (nextRole === 'caregiver') {
+        caregiverRef.current?.focus();
+      } else {
+        professionalRef.current?.focus();
+      }
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Home') {
+      e.preventDefault();
+      selectRole('caregiver', true);
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'End') {
+      e.preventDefault();
+      selectRole('professional', true);
+    }
+  };
+
+  const isProfessional = role === 'professional';
+
+  return (
+    <div
+      ref={groupRef}
+      role="radiogroup"
+      aria-label={t(locale, 'header.view_label')}
+      onKeyDown={handleKeyDown}
+      data-testid="role-sliding-switch"
+      className={`relative items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-page)] p-0.5 ${className}`}
+    >
+      {/* Inner radius = outer rounded-xl (12px) - border (1px) - p-0.5 padding (2px) = 9px */}
+      <span
+        ref={pillRef}
+        aria-hidden="true"
+        className={`sm-transition pointer-events-none absolute bottom-0.5 left-0 top-0.5 rounded-[9px] bg-[var(--color-primary)] transition-[transform,width] duration-200 ease-out will-change-[transform,width] ${
+          isMeasured ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+      <button
+        ref={caregiverRef}
+        type="button"
+        role="radio"
+        aria-checked={!isProfessional}
+        tabIndex={!isProfessional ? 0 : -1}
+        onClick={() => selectRole('caregiver')}
+        className={`sm-transition relative z-10 inline-flex flex-auto min-h-[44px] cursor-pointer items-center justify-center rounded-[9px] px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
+          !isProfessional
+            ? isMeasured
+              ? 'text-[var(--color-card)]'
+              : 'bg-[var(--color-primary)] text-[var(--color-card)]'
+            : 'text-[var(--color-ink)] hover:text-[var(--color-primary)]'
+        }`}
+      >
+        {t(locale, 'header.role_caregiver')}
+      </button>
+      <button
+        ref={professionalRef}
+        type="button"
+        role="radio"
+        aria-checked={isProfessional}
+        tabIndex={isProfessional ? 0 : -1}
+        onClick={() => selectRole('professional')}
+        className={`sm-transition relative z-10 inline-flex flex-auto min-h-[44px] cursor-pointer items-center justify-center rounded-[9px] px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
+          isProfessional
+            ? isMeasured
+              ? 'text-[var(--color-card)]'
+              : 'bg-[var(--color-primary)] text-[var(--color-card)]'
+            : 'text-[var(--color-ink)] hover:text-[var(--color-primary)]'
+        }`}
+      >
+        {t(locale, 'header.role_professional')}
+      </button>
+    </div>
+  );
+};
 
 interface LayoutProps {
   route: AppRoute;
@@ -141,71 +312,23 @@ export const Layout: React.FC<LayoutProps> = ({
                   ))}
                 </select>
 
-                {/* Role toggle on sm+ sits inline on Row 1 to avoid wrapping onto a 3rd row */}
-                <div
-                  role="group"
-                  aria-label={t(locale, 'header.view_label')}
-                  className="hidden sm:inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-page)] p-0.5"
-                >
-                  <button
-                    type="button"
-                    onClick={() => onRoleChange('caregiver')}
-                    aria-pressed={role === 'caregiver'}
-                    className={`sm-transition min-h-[44px] cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                      role === 'caregiver'
-                        ? 'bg-[var(--color-primary)] text-[var(--color-card)]'
-                        : 'bg-transparent text-[var(--color-ink)] hover:bg-[var(--color-starmate-bubble)]'
-                    }`}
-                  >
-                    {t(locale, 'header.role_caregiver')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onRoleChange('professional')}
-                    aria-pressed={role === 'professional'}
-                    className={`sm-transition min-h-[44px] cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                      role === 'professional'
-                        ? 'bg-[var(--color-primary)] text-[var(--color-card)]'
-                        : 'bg-transparent text-[var(--color-ink)] hover:bg-[var(--color-starmate-bubble)]'
-                    }`}
-                  >
-                    {t(locale, 'header.role_professional')}
-                  </button>
-                </div>
+                {/* Role sliding switch on sm+ sits inline on Row 1 to avoid wrapping onto a 3rd row */}
+                <RoleSlidingSwitch
+                  locale={locale}
+                  role={role}
+                  onRoleChange={onRoleChange}
+                  className="hidden sm:inline-flex"
+                />
               </div>
             </div>
 
-            {/* Row 2 (mobile only): Role toggle full-width */}
-            <div
-              role="group"
-              aria-label={t(locale, 'header.view_label')}
-              className="grid w-full grid-cols-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-page)] p-0.5 sm:hidden"
-            >
-              <button
-                type="button"
-                onClick={() => onRoleChange('caregiver')}
-                aria-pressed={role === 'caregiver'}
-                className={`sm-transition min-h-[44px] cursor-pointer rounded-lg px-2 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                  role === 'caregiver'
-                    ? 'bg-[var(--color-primary)] text-[var(--color-card)]'
-                    : 'bg-transparent text-[var(--color-ink)] hover:bg-[var(--color-starmate-bubble)]'
-                }`}
-              >
-                {t(locale, 'header.role_caregiver')}
-              </button>
-              <button
-                type="button"
-                onClick={() => onRoleChange('professional')}
-                aria-pressed={role === 'professional'}
-                className={`sm-transition min-h-[44px] cursor-pointer rounded-lg px-2 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                  role === 'professional'
-                    ? 'bg-[var(--color-primary)] text-[var(--color-card)]'
-                    : 'bg-transparent text-[var(--color-ink)] hover:bg-[var(--color-starmate-bubble)]'
-                }`}
-              >
-                {t(locale, 'header.role_professional')}
-              </button>
-            </div>
+            {/* Row 2 (mobile only): Role sliding switch full-width */}
+            <RoleSlidingSwitch
+              locale={locale}
+              role={role}
+              onRoleChange={onRoleChange}
+              className="flex w-full sm:hidden"
+            />
 
             {/* Desktop & tablet navigation: single clean row on sm..lg, inline on xl */}
             <nav

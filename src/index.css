@@ -73,7 +73,7 @@ body {
   }
 
   .sm-transition {
-    transition-property: opacity, transform, background-color, border-color, color;
+    transition-property: opacity, transform, translate, background-color, border-color, color;
     transition-duration: 180ms;
     transition-timing-function: ease-out;
   }
